@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSINT Monitor</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0e17;
+      color: #e0e6f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container { max-width: 640px; padding: 2rem; text-align: center; }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #60a5fa; }
+    .subtitle { color: #94a3b8; margin-bottom: 2rem; }
+    .endpoints { text-align: left; background: #111827; border-radius: 8px; padding: 1.5rem; }
+    .endpoints h2 { font-size: 1rem; color: #60a5fa; margin-bottom: 1rem; }
+    .endpoint { margin-bottom: 0.75rem; }
+    .method { color: #34d399; font-weight: 600; font-size: 0.85rem; margin-right: 0.5rem; }
+    a { color: #93c5fd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .desc { color: #6b7280; font-size: 0.85rem; margin-left: 1rem; }
+    .status { margin-top: 2rem; }
+    #health { color: #6b7280; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>OSINT Monitor</h1>
+    <p class="subtitle">Open Source Intelligence Monitoring &amp; Reporting</p>
+    <div class="endpoints">
+      <h2>API Endpoints</h2>
+      <div class="endpoint">
+        <span class="method">GET</span>
+        <a href="/api/health">/api/health</a>
+        <div class="desc">Source health status</div>
+      </div>
+      <div class="endpoint">
+        <span class="method">GET</span>
+        <a href="/api/ingest">/api/ingest</a>
+        <div class="desc">Trigger ingestion cycle</div>
+      </div>
+      <div class="endpoint">
+        <span class="method">GET</span>
+        <a href="/api/report?type=sitrep&period=24h&format=html">/api/report</a>
+        <div class="desc">Generate intelligence report (?type=sitrep|daily-brief&amp;period=24h&amp;format=html|markdown|pdf)</div>
+      </div>
+    </div>
+    <div class="status">
+      <p id="health">Checking system status...</p>
+    </div>
+  </div>
+  <script>
+    fetch('/api/health')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('health').innerHTML =
+          `Status: <strong style="color:#34d399">${d.status}</strong> | ` +
+          `Sources: ${d.sources} (${d.healthy} healthy, ${d.degraded} degraded, ${d.down} down)`;
+      })
+      .catch(() => {
+        document.getElementById('health').textContent = 'Could not reach health endpoint';
+      });
+  </script>
+</body>
+</html>

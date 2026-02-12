@@ -13,7 +13,7 @@ export default async function handler(
     // Generate daily brief covering the last 24 hours
     const now = new Date();
     const report = await generateReport({
-      type: "daily",
+      type: "daily-brief",
       timeRange: {
         start: new Date(now.getTime() - 24 * 60 * 60 * 1000),
         end: now,

@@ -4,21 +4,13 @@
   "framework": "vite",
   "functions": {
     "api/**/*.ts": {
-      "runtime": "@vercel/node@3"
+      "maxDuration": 60
     }
   },
   "crons": [
     {
-      "path": "/api/cron/hourly-ingest",
-      "schedule": "0 * * * *"
-    },
-    {
       "path": "/api/cron/daily-brief",
       "schedule": "0 6 * * *"
-    },
-    {
-      "path": "/api/cron/health-check",
-      "schedule": "*/15 * * * *"
     }
   ]
 }
