@@ -14,7 +14,12 @@
     "report": "tsx scripts/generate-report.ts",
     "health": "tsx scripts/health-check.ts"
   },
-  "keywords": ["osint", "intelligence", "monitoring", "news"],
+  "keywords": [
+    "osint",
+    "intelligence",
+    "monitoring",
+    "news"
+  ],
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^25.2.3",
@@ -24,7 +29,10 @@
     "vitest": "^4.0.18"
   },
   "dependencies": {
+    "@sparticuz/chromium": "^143.0.4",
+    "dotenv": "^17.2.4",
     "pino": "^10.3.1",
+    "puppeteer-core": "^24.37.2",
     "rss-parser": "^3.13.0",
     "zod": "^4.3.6"
   }
